@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04070f">
+  <meta name="description" content="BLITZ — a lightning-fast arcade orbit game. Orbit the core, dash through the storm, and chase the high score.">
+  <title>BLITZ — Orbit Protocol</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles/menu.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.4 1.8 4.2 13.4h6.5L9.6 22.2l9.9-12.4h-6.8l.7-8Z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19 6.2v11.6a.7.7 0 0 1-1.1.6l-8.4-5.8a.7.7 0 0 1 0-1.2l8.4-5.8a.7.7 0 0 1 1.1.6Z" fill="currentColor"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 6.2v11.6a.7.7 0 0 0 1.1.6l8.4-5.8a.7.7 0 0 0 0-1.2L6.1 5.6A.7.7 0 0 0 5 6.2Z" fill="currentColor"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.2" ry="4.4" fill="none" stroke="currentColor" stroke-width="1.7" transform="rotate(-24 12 12)"/><circle cx="19.4" cy="8" r="1.7" fill="currentColor"/></symbol>
+      <symbol id="i-dash" viewBox="0 0 24 24"><path d="M3 12h7M9 6.5l5.5 5.5L9 17.5M14 6.5 19.5 12 14 17.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-orb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 9.4v5.2M9.4 12h5.2" stroke="#04111d" stroke-width="1.8" stroke-linecap="round"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c1 3 4.7 4.6 4.7 9.2A4.8 4.8 0 0 1 12 16.6a4.8 4.8 0 0 1-4.7-4.9c0-1.6.6-2.9 1.5-4 .2 1.4.9 2.3 1.8 2.8-.1-2.8.3-5.6 1.4-8Z" fill="currentColor"/><path d="M8 16.4c.4 2.8 1.9 4.3 4 4.3s3.6-1.5 4-4.3c-1 1.3-2.3 2-4 2s-3-.7-4-2Z" fill="currentColor" opacity=".6"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 19 5.4v5.7c0 4.4-2.8 8-7 10.1-4.2-2.1-7-5.7-7-10.1V5.4l7-2.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.6 11.8 2.3 2.3 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 5.5H7A2.5 2.5 0 0 0 4.5 8v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="app" data-mode="menu">
+    <div class="stage" id="stage">
+      <canvas id="game" role="img" aria-label="BLITZ arena: a neon core, orbit ring and incoming shards"></canvas>
+      <div class="fx fx-vignette" aria-hidden="true"></div>
+      <div class="fx fx-scan" aria-hidden="true"></div>
+      <div class="fx fx-hit" id="hitVignette" aria-hidden="true"></div>
+    </div>
+
+    <!-- ============================== HUD ============================== -->
+    <header class="hud" id="hud" aria-label="Game status">
+      <div class="hud__brand" aria-hidden="true">
+        <span class="brand-mark"><svg><use href="#i-bolt"/></svg></span>
+        <span class="brand-word">BLITZ<small>ORBIT PROTOCOL</small></span>
+      </div>
+
+      <div class="hud__center">
+        <div class="hud-stat">
+          <span class="hud-label">WAVE</span>
+          <strong id="hudWave">01</strong>
+        </div>
+        <div class="chain" id="chainBox">
+          <div class="chain__row"><span class="hud-label">CHAIN</span><strong id="hudMult">×1</strong></div>
+          <div class="chain__bar"><i id="chainBar"></i></div>
+        </div>
+        <div class="hud-stat hud-time">
+          <span class="hud-label">TIME</span>
+          <strong id="hudTime">00:00</strong>
+        </div>
+      </div>
+
+      <div class="hud__right">
+        <div class="shields">
+          <span class="hud-label">CORE</span>
+          <div class="pips" id="shieldPips" role="img" aria-label="Core integrity"></div>
+        </div>
+        <div class="score">
+          <span class="hud-label">SCORE</span>
+          <strong id="hudScore">0</strong>
+          <small id="hudBest">BEST 0</small>
+        </div>
+        <button type="button" class="icon-btn hud-pause" id="pauseBtn" aria-label="Pause game" title="Pause (P / Esc)">
+          <svg><use href="#i-pause"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" aria-live="polite">
+      <span class="banner__kicker" id="bannerKicker">INCOMING</span>
+      <strong id="bannerTitle">WAVE 01</strong>
+      <span class="banner__sub" id="bannerSub">HOLD THE CORE</span>
+    </div>
+    <div id="tip" class="tip" aria-live="polite"></div>
+    <div id="odFlag" class="overdrive-flag" aria-hidden="true"><i></i> OVERDRIVE <span id="odFlagTimer">6.5</span>s</div>
+
+    <!-- ============================== BOTTOM DOCK ============================== -->
+    <footer class="dock" id="dock">
+      <section class="pulse-dock glass" aria-label="Pulse radio">
+        <button type="button" class="disc is-spinning" id="dockDisc" aria-label="Play or pause music"><span></span></button>
+        <div class="pulse-dock__meta">
+          <span class="eyebrow">PULSE RADIO</span>
+          <strong id="dockTrack">NEON BLITZ</strong>
+        </div>
+        <div class="viz is-playing" id="dockViz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pulse-dock__controls">
+          <button type="button" class="icon-btn icon-btn--sm" id="dockPrev" aria-label="Previous track"><svg><use href="#i-prev"/></svg></button>
+          <button type="button" class="icon-btn icon-btn--sm" id="dockPlay" aria-label="Play or pause music"><svg><use href="#i-pause"/></svg></button>
+          <button type="button" class="icon-btn icon-btn--sm" id="dockNext" aria-label="Next track"><svg><use href="#i-next"/></svg></button>
+        </div>
+      </section>
+
+      <section class="abilities" aria-label="Abilities">
+        <button type="button" class="ability ability--od" id="overdriveBtn" aria-label="Activate overdrive">
+          <span class="ability__ring" style="--charge:0">
+            <span class="ability__icon"><svg><use href="#i-flame"/></svg></span>
+          </span>
+          <span class="ability__text"><strong>OVERDRIVE</strong><em id="odHint">E · 0%</em></span>
+        </button>
+        <button type="button" class="ability ability--dash" id="dashBtn" aria-label="Dash">
+          <span class="ability__ring" style="--charge:1">
+            <span class="ability__icon"><svg><use href="#i-dash"/></svg></span>
+          </span>
+          <span class="ability__text"><strong>DASH</strong><em id="dashHint">SPACE · READY</em></span>
+        </button>
+      </section>
+
+      <section class="touch" aria-label="Touch controls">
+        <div class="touch__steer">
+          <button type="button" class="touch-btn" id="touchLeft" aria-label="Orbit counter-clockwise"><svg><use href="#i-left"/></svg></button>
+          <button type="button" class="touch-btn" id="touchRight" aria-label="Orbit clockwise"><svg><use href="#i-right"/></svg></button>
+        </div>
+        <div class="touch__acts">
+          <button type="button" class="touch-act touch-act--od" id="touchOd" aria-label="Activate overdrive" disabled>OVER<br>DRIVE</button>
+          <button type="button" class="touch-act touch-act--dash" id="touchDash" aria-label="Dash">DASH</button>
+        </div>
+      </section>
+    </footer>
+
+    <!-- ============================== MAIN MENU ============================== -->
+    <section id="menu" class="overlay overlay--menu" aria-label="Main menu">
+      <div class="menu-top">
+        <div class="brand">
+          <span class="brand-mark"><svg><use href="#i-bolt"/></svg></span>
+          <span class="brand-word">BLITZ<small>ORBIT PROTOCOL</small></span>
+        </div>
+        <div class="menu-top__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="menuHowBtn">HOW TO PLAY</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="menuSettingsBtn">SETTINGS</button>
+        </div>
+      </div>
+
+      <div class="menu-layout">
+        <div class="hero">
+          <div class="hero__kicker"><i></i> ARCADE // ENDLESS // ONE MORE RUN</div>
+          <h1 class="logo" aria-label="Blitz">
+            <span class="logo__echo" aria-hidden="true">BLITZ</span>
+            <span class="logo__blitz">BLITZ</span>
+            <span class="logo__slash" aria-hidden="true"></span>
+          </h1>
+          <p class="hero__tagline">Orbit the core. <em>Dash the storm.</em> Outrun the dark.</p>
+          <p class="hero__lede">You are the last spark guarding the Grid's reactor. Shatter the incoming storm, chain your dashes, and ride the overdrive for as long as you can.</p>
+
+          <div class="difficulty" role="radiogroup" aria-label="Difficulty">
+            <button type="button" class="diff" data-diff="cadet" role="radio" aria-checked="false"><span>CADET</span><small>4 shields · easy</small></button>
+            <button type="button" class="diff is-active" data-diff="pilot" role="radio" aria-checked="true"><span>PILOT</span><small>3 shields · standard</small></button>
+            <button type="button" class="diff" data-diff="ace" role="radio" aria-checked="false"><span>ACE</span><small>2 shields · +40%</small></button>
+          </div>
+
+          <div class="hero__cta">
+            <button type="button" class="btn btn--play" id="playBtn" aria-label="Start game">
+              <span class="btn__bolt"><svg><use href="#i-bolt"/></svg></span>
+              <span class="btn__main">PLAY</span>
+              <span class="btn__hint">ENTER</span>
+            </button>
+            <div class="best-chip">
+              <span class="eyebrow">PERSONAL BEST</span>
+              <strong id="menuBest">0</strong>
+              <small id="menuBestMeta">PILOT · WAVE 01</small>
+            </div>
+          </div>
+        </div>
+
+        <aside class="menu-side">
+          <section class="panel radio-card">
+            <header class="panel__head">
+              <span class="eyebrow">SOUNDTRACK</span>
+              <span class="live-tag"><i></i> LIVE SYNTH</span>
+            </header>
+            <div class="radio-card__main">
+              <div class="disc disc--lg is-spinning" id="menuDisc" aria-hidden="true"><span></span></div>
+              <div class="radio-card__meta">
+                <strong id="menuTrack">NEON BLITZ</strong>
+                <span id="menuTrackMeta">PULSE RADIO · 01 / 03 · 126 BPM</span>
+                <div class="viz is-playing" id="menuViz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="radio-card__controls">
+              <button type="button" class="icon-btn radio-btn" id="menuPrev" aria-label="Previous track"><svg><use href="#i-prev"/></svg></button>
+              <button type="button" class="icon-btn radio-btn radio-btn--accent" id="menuPlay" aria-label="Play or pause music"><svg><use href="#i-pause"/></svg></button>
+              <button type="button" class="icon-btn radio-btn" id="menuNext" aria-label="Next track"><svg><use href="#i-next"/></svg></button>
+            </div>
+          </section>
+
+          <section class="panel archive-card">
+            <header class="panel__head">
+              <span class="eyebrow">RUN ARCHIVE</span>
+              <span class="mono-tag" id="menuRuns">0 RUNS</span>
+            </header>
+            <div class="archive-grid">
+              <div><span>BEST SCORE</span><strong id="archBest">0</strong></div>
+              <div><span>BEST WAVE</span><strong id="archWave">01</strong></div>
+              <div><span>TOP CHAIN</span><strong id="archChain">×1</strong></div>
+            </div>
+            <div class="archive-diffs" aria-label="Best scores by difficulty">
+              <span>CADET <b id="cadetBest">0</b></span>
+              <span>PILOT <b id="pilotBest">0</b></span>
+              <span>ACE <b id="aceBest">0</b></span>
+            </div>
+          </section>
+
+          <section class="panel controls-card">
+            <header class="panel__head"><span class="eyebrow">QUICK CONTROLS</span><span class="mono-tag">KEYBOARD</span></header>
+            <ul>
+              <li><span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></span><em>Orbit the core</em></li>
+              <li><span><kbd>SPACE</kbd> / <kbd>CLICK</kbd></span><em>Dash through shards</em></li>
+              <li><span><kbd>E</kbd></span><em>Unleash overdrive</em></li>
+              <li><span><kbd>P</kbd> / <kbd>ESC</kbd></span><em>Pause</em></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="menu-foot">
+        <span>NO DOWNLOAD · NO ACCOUNT · 100% SYNTH AUDIO</span>
+        <span>V1.0 // BUILT FOR THE GRID</span>
+      </footer>
+    </section>
+
+    <!-- ============================== PAUSE ============================== -->
+    <section id="pause" class="overlay overlay--modal" hidden>
+      <div class="modal-panel pause-panel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <span class="eyebrow">SIMULATION FROZEN</span>
+        <h2 class="modal-title" id="pauseTitle">PAUSED</h2>
+        <div class="pause-stats" id="pauseStats">
+          <div><span>WAVE</span><strong id="pauseWave">01</strong></div>
+          <div><span>SCORE</span><strong id="pauseScore">0</strong></div>
+          <div><span>MODE</span><strong id="pauseMode">PILOT</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn--play btn--sm" id="resumeBtn">
+            <span class="btn__bolt"><svg><use href="#i-play"/></svg></span>
+            <span class="btn__main">RESUME</span>
+            <span class="btn__hint">ESC</span>
+          </button>
+          <button type="button" class="btn btn--ghost" id="restartBtn">RESTART RUN</button>
+          <button type="button" class="btn btn--ghost" id="pauseSettingsBtn">SETTINGS</button>
+          <button type="button" class="btn btn--ghost" id="quitBtn">QUIT TO MENU</button>
+        </div>
+        <p class="modal-note">Your run is frozen. Press P or Esc to jump straight back in.</p>
+      </div>
+    </section>
+
+    <!-- ============================== GAME OVER ============================== -->
+    <section id="gameover" class="overlay overlay--modal overlay--result" hidden>
+      <div class="modal-panel result-panel" role="dialog" aria-modal="true" aria-labelledby="goTitle">
+        <div class="result-head">
+          <div>
+            <span class="eyebrow">RUN TERMINATED // <span id="goModeKicker">PILOT</span></span>
+            <h2 class="result-title" id="goTitle">CORE <span>BREACH</span></h2>
+          </div>
+          <span class="new-best" id="goNewBest" hidden>NEW BEST</span>
+        </div>
+        <div class="result-score-row">
+          <span class="eyebrow">FINAL SCORE</span>
+          <strong id="goScore">0</strong>
+        </div>
+        <div class="result-grid">
+          <div><span>WAVE REACHED</span><strong id="goWave">01</strong></div>
+          <div><span>BEST CHAIN</span><strong id="goChain">×1</strong></div>
+          <div><span>SHARDS DASHED</span><strong id="goKills">0</strong></div>
+          <div><span>ORBS COLLECTED</span><strong id="goOrbs">0</strong></div>
+          <div><span>TIME ALIVE</span><strong id="goTime">00:00</strong></div>
+          <div><span>DIFFICULTY</span><strong id="goMode">PILOT</strong></div>
+        </div>
+        <p class="result-quip" id="goQuip">The storm remembers your name.</p>
+        <div class="result-actions">
+          <button type="button" class="btn btn--play btn--again" id="againBtn">
+            <span class="btn__bolt"><svg><use href="#i-bolt"/></svg></span>
+            <span class="btn__main">PLAY AGAIN</span>
+            <span class="btn__hint">ENTER</span>
+          </button>
+          <button type="button" class="btn btn--ghost" id="goMenuBtn">MAIN MENU</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="shareBtn"><svg class="btn__ico"><use href="#i-copy"/></svg> COPY RESULT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HOW TO PLAY ============================== -->
+    <section id="howto" class="overlay overlay--modal" hidden>
+      <div class="modal-panel howto-panel" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+        <header class="modal-head">
+          <div>
+            <span class="eyebrow">FIELD MANUAL // 30 SECOND READ</span>
+            <h2 class="modal-title" id="howtoTitle">HOW TO PLAY</h2>
+          </div>
+          <button type="button" class="icon-btn modal-close" id="howtoCloseIcon" aria-label="Close how to play"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="howto-grid">
+          <article class="howto-card">
+            <span class="howto-icon"><svg><use href="#i-orbit"/></svg></span>
+            <div><h3>ORBIT</h3><p>Circle the reactor with <kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd>. On mouse or touch, steer toward your pointer.</p></div>
+          </article>
+          <article class="howto-card">
+            <span class="howto-icon"><svg><use href="#i-dash"/></svg></span>
+            <div><h3>DASH</h3><p>Hit <kbd>SPACE</kbd>, click, or tap DASH to cut through red shards. Every shatter feeds your chain and charges overdrive.</p></div>
+          </article>
+          <article class="howto-card">
+            <span class="howto-icon howto-icon--gold"><svg><use href="#i-orb"/></svg></span>
+            <div><h3>COLLECT</h3><p>Grab golden charge orbs as they drift toward the core. They score big, refresh your chain, and fill the overdrive meter fast.</p></div>
+          </article>
+          <article class="howto-card">
+            <span class="howto-icon howto-icon--gold"><svg><use href="#i-flame"/></svg></span>
+            <div><h3>OVERDRIVE</h3><p>At 100%, press <kbd>E</kbd> (or OVERDRIVE) to detonate the storm, double all points, and dash almost nonstop for 6.5 seconds.</p></div>
+          </article>
+        </div>
+        <div class="threat-strip" aria-label="Threat guide">
+          <span class="threat-strip__label">KNOW THE STORM</span>
+          <span class="threat"><i style="background:#ff416c"></i><b>DART</b> straight for the core</span>
+          <span class="threat"><i style="background:#ff9f43"></i><b>SEEKER</b> hunts your spark</span>
+          <span class="threat"><i style="background:#c06bff"></i><b>SPLITTER</b> cracks into two darts</span>
+          <span class="threat"><i style="background:#b8ff3c"></i><b>SPIRAL</b> curls inward</span>
+        </div>
+        <div class="manual-foot">
+          <p><strong>Guard the core.</strong> Each shard that reaches it — or rams your spark — costs one shield. Lose them all and the run ends. Chain kills and orbs within 3.2s to raise your multiplier up to <b>×9</b>.</p>
+          <button type="button" class="btn btn--play btn--sm" id="howtoCloseBtn"><span class="btn__main">GOT IT</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SETTINGS ============================== -->
+    <section id="settings" class="overlay overlay--modal" hidden>
+      <div class="modal-panel settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <header class="modal-head">
+          <div>
+            <span class="eyebrow">TUNE THE EXPERIENCE</span>
+            <h2 class="modal-title" id="settingsTitle">SETTINGS</h2>
+          </div>
+          <button type="button" class="icon-btn modal-close" id="settingsCloseIcon" aria-label="Close settings"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span class="setting-row__text"><strong>Music</strong><small>Procedural synth soundtrack</small></span>
+            <input type="checkbox" id="setMusic" class="sr-only" role="switch">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="setting-row">
+            <span class="setting-row__text"><strong>Sound effects</strong><small>Dashes, shatters, impacts, overdrive</small></span>
+            <input type="checkbox" id="setSfx" class="sr-only" role="switch">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <div class="setting-row setting-row--slider">
+            <div class="setting-row__top">
+              <span class="setting-row__text"><strong>Music volume</strong><small>Pulse radio level</small></span>
+              <output id="outMusicVol" for="setMusicVol">60%</output>
+            </div>
+            <input type="range" id="setMusicVol" min="0" max="100" step="5" value="60" aria-label="Music volume">
+          </div>
+          <div class="setting-row setting-row--slider">
+            <div class="setting-row__top">
+              <span class="setting-row__text"><strong>Effects volume</strong><small>Arcade feedback level</small></span>
+              <output id="outSfxVol" for="setSfxVol">70%</output>
+            </div>
+            <input type="range" id="setSfxVol" min="0" max="100" step="5" value="70" aria-label="Effects volume">
+          </div>
+          <label class="setting-row">
+            <span class="setting-row__text"><strong>Screen shake</strong><small>Camera kick on impacts</small></span>
+            <input type="checkbox" id="setShake" class="sr-only" role="switch">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="setting-row">
+            <span class="setting-row__text"><strong>Glow effects</strong><small>Neon bloom on ships, shards and core</small></span>
+            <input type="checkbox" id="setGlow" class="sr-only" role="switch">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="settings-actions">
+          <button type="button" class="btn btn--ghost btn--sm btn--quiet-danger" id="resetScoresBtn">RESET RECORDS</button>
+          <button type="button" class="btn btn--play btn--sm" id="settingsCloseBtn"><span class="btn__main">DONE</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
